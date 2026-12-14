@@ -2,9 +2,11 @@
 
 A privacy-first camera for the web. Take a photo with real-time, face-tracked AR lenses, then send it as an **end-to-end encrypted snap that can be opened exactly once**.
 
-**Live demo:** https://blink-shifat.vercel.app &nbsp;·&nbsp; works best on a phone
+**Live demo: [blink-shifat.vercel.app](https://blink-shifat.vercel.app)** &nbsp;·&nbsp; works best on a phone
 
-![Compose, share, open, gone](docs/flow.png)
+![Blink screens: camera with lens picker, compose, share link, receive, timed view, gone](docs/screens.png)
+
+<sub>Camera → compose (caption, view time, expiry) → encrypted share link → recipient opens once → 5-second view → deleted.</sub>
 
 ## Features
 
