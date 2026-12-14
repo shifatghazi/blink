@@ -98,15 +98,23 @@ The Postgres suite includes the view-once guarantee: 50 concurrent `consume()` c
 
 ## Deploy (free)
 
-1. Push this repo to GitHub.
-2. On [vercel.com](https://vercel.com), choose **Add New → Project** and import the repo. The defaults are fine.
-3. In the project, open **Storage → Create Database → Neon** (free tier) and connect it. This sets `DATABASE_URL`.
-4. Under **Settings → Environment Variables**, add `CRON_SECRET` (any long random string, e.g. `openssl rand -hex 32`).
-5. Create the table. Copy `DATABASE_URL` from Vercel, then run:
-   ```bash
-   DATABASE_URL="<paste>" npm run db:migrate
-   ```
-6. **Deployments → Redeploy**. To get a nicer URL, rename the project (Settings → General), e.g. to `blink-shifat` → `blink-shifat.vercel.app`.
+Everything below is done in the browser on free tiers: no credit card, no CLI.
+
+1. **Import.** On [vercel.com/new](https://vercel.com/new), import this repo. If it isn't listed, click **Adjust GitHub App Permissions** and give Vercel access to it.
+2. **Configure.** Before clicking Deploy:
+   - Set **Project Name**. It becomes the URL (e.g. `blink-shifat` → `blink-shifat.vercel.app`).
+   - Under **Environment Variables**, add `CRON_SECRET` with any long random string. Vercel sends it to the daily purge job; you never need it again.
+   - Leave everything else as detected (Next.js) and click **Deploy**.
+3. **Add a database.** In the project, go to **Storage → Create Database → Neon**:
+   - Region: Washington, D.C. (US East), next to Vercel's default function region.
+   - Turn **Managed Better Auth** off (the app has no accounts).
+   - Plan: **Free**.
+   - When connecting to the project, leave **Connection Name** empty so the variable is named exactly `DATABASE_URL`.
+4. **Create the table.** Open the database, then **Query** (or **Open in Neon → SQL Editor**). Uncheck **Read-only**, then run [`db/schema.sql`](db/schema.sql). Vercel's editor runs **one statement at a time**, so run the `CREATE TABLE` and the `CREATE INDEX` separately.
+   <br>From a terminal instead: `DATABASE_URL="<copied from Vercel>" npm run db:migrate`.
+5. **Redeploy.** Go to **Deployments**, open the **⋯** menu on the latest deployment, and click **Redeploy**. Environment variables are read at build time, so the first deployment doesn't know about the database yet.
+
+After that, every push to `main` deploys automatically.
 
 ## Limitations and next steps
 
