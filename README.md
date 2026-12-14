@@ -112,7 +112,7 @@ Everything below is done in the browser on free tiers: no credit card, no CLI.
    - When connecting to the project, leave **Connection Name** empty so the variable is named exactly `DATABASE_URL`.
 4. **Create the table.** Open the database, then **Query** (or **Open in Neon → SQL Editor**). Uncheck **Read-only**, then run [`db/schema.sql`](db/schema.sql). Vercel's editor runs **one statement at a time**, so run the `CREATE TABLE` and the `CREATE INDEX` separately.
    <br>From a terminal instead: `DATABASE_URL="<copied from Vercel>" npm run db:migrate`.
-5. **Redeploy.** Go to **Deployments**, open the **⋯** menu on the latest deployment, and click **Redeploy**. Environment variables are read at build time, so the first deployment doesn't know about the database yet.
+5. **Redeploy.** Go to **Deployments**, open the **⋯** menu on the latest deployment, and click **Redeploy**. Vercel applies new environment variables only to new deployments, so the first one doesn't know about the database yet.
 
 After that, every push to `main` deploys automatically.
 
